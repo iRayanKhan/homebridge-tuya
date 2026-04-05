@@ -46,6 +46,9 @@ Control your supported Tuya accessories locally in HomeKit
 * Oil Diffusers<sup>[13](https://github.com/iRayanKhan/homebridge-tuya/wiki/Supported-Device-Types)</sup>
 * Outlets<sup>[14](https://github.com/iRayanKhan/homebridge-tuya/wiki/Supported-Device-Types#outlets)</sup>
 * Switches<sup>[15](https://github.com/iRayanKhan/homebridge-tuya/wiki/Supported-Device-Types)</sup>
+* Window Coverings
+  * Simple (open/close/stop)<sup>[16](https://github.com/iRayanKhan/homebridge-tuya/wiki/Supported-Device-Types)</sup>
+  * Percent Control (native position reporting)<sup>[17](https://github.com/iRayanKhan/homebridge-tuya/wiki/Supported-Device-Types)</sup>
 
 Note: Motion, and other sensor types don't behave well with responce requests, so they will not be added. 
 
