@@ -52,11 +52,34 @@ const CLASS_DEF = {
 
 let Characteristic, PlatformAccessory, Service, Categories, AdaptiveLightingController, UUID;
 
+function applyHomebridge2Compat(hap) {
+    if (!Characteristic.Perms && hap.Perms) {
+        Characteristic.Perms = {
+            READ: hap.Perms.PAIRED_READ,
+            WRITE: hap.Perms.PAIRED_WRITE,
+            NOTIFY: hap.Perms.NOTIFY,
+            ...hap.Perms
+        };
+    }
+
+    Categories = hap.Categories || (hap.Accessory && hap.Accessory.Categories);
+
+    if (Categories) {
+        Categories = {
+            ...Categories,
+            DEHUMIDIFIER: Categories.DEHUMIDIFIER || Categories.AIR_DEHUMIDIFIER,
+            FANLIGHT: Categories.FANLIGHT || Categories.FAN
+        };
+    }
+}
+
 module.exports = function(homebridge) {
     ({
         platformAccessory: PlatformAccessory,
-        hap: {Characteristic, Service, AdaptiveLightingController, Accessory: {Categories}, uuid: UUID}
+        hap: {Characteristic, Service, AdaptiveLightingController, uuid: UUID}
     } = homebridge);
+
+    applyHomebridge2Compat(homebridge.hap);
 
     homebridge.registerPlatform(PLUGIN_NAME, PLATFORM_NAME, TuyaLan, true);
 };
