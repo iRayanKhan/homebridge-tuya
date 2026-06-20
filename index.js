@@ -57,6 +57,37 @@ const CLASS_DEF = {
 
 let Characteristic, PlatformAccessory, Service, Categories, AdaptiveLightingController, UUID;
 
+const FALLBACK_CATEGORIES = {
+    OTHER: 1,
+    BRIDGE: 2,
+    FAN: 3,
+    GARAGE_DOOR_OPENER: 4,
+    LIGHTBULB: 5,
+    DOOR_LOCK: 6,
+    OUTLET: 7,
+    SWITCH: 8,
+    THERMOSTAT: 9,
+    SENSOR: 10,
+    SECURITY_SYSTEM: 11,
+    DOOR: 12,
+    WINDOW: 13,
+    WINDOW_COVERING: 14,
+    PROGRAMMABLE_SWITCH: 15,
+    RANGE_EXTENDER: 16,
+    CAMERA: 17,
+    VIDEO_DOORBELL: 18,
+    AIR_PURIFIER: 19,
+    AIR_HEATER: 20,
+    HEATER: 20,
+    AIR_CONDITIONER: 21,
+    HUMIDIFIER: 22,
+    DEHUMIDIFIER: 23,
+    SPRINKLER: 28,
+    FAUCET: 29,
+    SHOWER_HEAD: 30,
+    FANLIGHT: 3
+};
+
 function sanitizeHomeKitName(name, fallback = 'Unnamed') {
     const normalized = ('' + (name || fallback))
         .replace(/[^A-Za-z0-9' ]+/g, ' ')
@@ -66,11 +97,21 @@ function sanitizeHomeKitName(name, fallback = 'Unnamed') {
     return normalized || fallback;
 }
 
+function resolveCategories(hap) {
+    return {
+        ...FALLBACK_CATEGORIES,
+        ...((hap && hap.Accessory && hap.Accessory.Categories) || {}),
+        ...((hap && hap.Categories) || {})
+    };
+}
+
 module.exports = function(homebridge) {
+    const hap = homebridge.hap || {};
     ({
         platformAccessory: PlatformAccessory,
-        hap: {Characteristic, Service, AdaptiveLightingController, Accessory: {Categories}, uuid: UUID}
+        hap: {Characteristic, Service, AdaptiveLightingController, uuid: UUID}
     } = homebridge);
+    Categories = resolveCategories(hap);
 
     homebridge.registerPlatform(PLUGIN_NAME, PLATFORM_NAME, TuyaLan, true);
 };

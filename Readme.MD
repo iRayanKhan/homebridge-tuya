@@ -20,7 +20,7 @@ Control your supported Tuya accessories locally in HomeKit
 
 This fork includes Homebridge 2 compatibility fixes for cached accessories, malformed Tuya LAN discovery payloads, automatic sanitizing of invalid HomeKit accessory names, and Tuya 3.3 Outlet startup/write-state handling.
 
-Fork transparency: the `palasinio/homebridge-tuya` fork maintenance and compatibility fixes in versions 3.1.2 through 3.1.4 were developed with Codex assistance and reviewed in the local repository before release.
+Fork transparency: the `palasinio/homebridge-tuya` fork maintenance and compatibility fixes in versions 3.1.2 through 3.1.5 were developed with Codex assistance and reviewed in the local repository before release.
 
 * [Supported Device Types](#supported-device-types)
 * [Installation Instructions](#installation-instructions)
