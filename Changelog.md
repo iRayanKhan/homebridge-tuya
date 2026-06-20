@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. This project uses [semantic versioning](https://semver.org/).
 
+## 3.1.4 (2026-06-20)
+This fork release tightens the Homebridge 2.1.x / Tuya 3.3 Outlet startup path:
+
+* Fixed a race where `BaseAccessory` could start the Tuya socket before the Outlet-specific connect handler was registered.
+* Added targeted debug logging for discovery payload parsing, recovered discovery payloads, discovered-device registration, discovery shutdown, connect attempts, connect failures, initial state queries, Outlet handler registration, and initial Outlet boolean state.
+* Added isolated Node.js tests for normal discovery payloads, recoverable malformed discovery payloads, recovered discovery registration/end behavior, and synchronous Outlet connect initialization.
+
 ## 3.1.3 (2026-06-20)
 This fork release follows up on the Homebridge 2 compatibility work from 3.1.2:
 

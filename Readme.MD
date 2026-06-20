@@ -20,7 +20,7 @@ Control your supported Tuya accessories locally in HomeKit
 
 This fork includes Homebridge 2 compatibility fixes for cached accessories, malformed Tuya LAN discovery payloads, automatic sanitizing of invalid HomeKit accessory names, and Tuya 3.3 Outlet startup/write-state handling.
 
-Fork transparency: the `palasinio/homebridge-tuya` fork maintenance and compatibility fixes in versions 3.1.2 and 3.1.3 were developed with Codex assistance and reviewed in the local repository before release.
+Fork transparency: the `palasinio/homebridge-tuya` fork maintenance and compatibility fixes in versions 3.1.2 through 3.1.4 were developed with Codex assistance and reviewed in the local repository before release.
 
 * [Supported Device Types](#supported-device-types)
 * [Installation Instructions](#installation-instructions)
@@ -118,7 +118,7 @@ without later `Connected to ...` and `Ready to handle ...` lines, the device was
 
 Socket messages such as `ECONNRESET`, `ERR_PING_TIMED_OUT`, `ENETUNREACH`, `EHOSTUNREACH`, or `ERR_CONNECTION_TIMED_OUT` indicate the plugin is retrying the Tuya LAN socket after discovery. These are connect-path failures, not HomeKit name or cached-accessory restore failures.
 
-For Homebridge 2.x child bridges, a cached accessory may first be marked unreachable during restore. Version 3.1.3 registers Outlet handlers on socket connect and normalizes the initial `On` / `OutletInUse` state to booleans so the Outlet can recover once the Tuya device connects and reports state.
+For Homebridge 2.x child bridges, a cached accessory may first be marked unreachable during restore. Version 3.1.4 registers Outlet handlers from the base socket connect path, before `_connect()` can emit, and normalizes the initial `On` / `OutletInUse` state to booleans so the Outlet can recover once the Tuya device connects and reports state.
 
 
 ## Contributing
