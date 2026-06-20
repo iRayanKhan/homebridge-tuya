@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. This project uses [semantic versioning](https://semver.org/).
 
+## 3.1.3 (2026-06-20)
+This fork release follows up on the Homebridge 2 compatibility work from 3.1.2:
+
+* Registered Outlet handlers as soon as the Tuya socket connects, so cached Homebridge 2 accessories can become controllable before the first full state update arrives.
+* Normalized Outlet power reads and Tuya change updates to HomeKit booleans.
+* Kept `OutletInUse` synchronized with the Outlet power state for Tuya 3.3 smart plugs.
+* Fixed stale write-result handling in `setMultiState`, including no-op writes where the requested DP value already matches the cached device state.
+* Documented the current Homebridge 2.1.x / Tuya 3.3 Outlet recovery behavior and debug markers.
+
 ## 3.1.2 (2026-03-25)
 This fork release includes the following changes:
 
