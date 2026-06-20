@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project uses [semantic versioning](https://semver.org/).
 
+## 3.1.5 (2026-06-20)
+This fork release fixes a Homebridge 2 startup regression introduced by the stricter Outlet path testing:
+
+* Resolve HomeKit accessory categories from both Homebridge 1 style `hap.Accessory.Categories` and Homebridge 2 style `hap.Categories`.
+* Add a stable numeric HAP category fallback so discovery cannot crash when Homebridge does not expose `Accessory.Categories`.
+
 ## 3.1.4 (2026-06-20)
 This fork release tightens the Homebridge 2.1.x / Tuya 3.3 Outlet startup path:
 

@@ -1,12 +1,12 @@
 {
   "name": "homebridge-tuya",
 
-  "version": "3.1.4",
+  "version": "3.1.5",
 
   "description": "Homebridge plugin for local Tuya devices",
   "main": "index.js",
   "scripts": {
-    "test": "node test/discovery.test.js && node test/outlet-accessory.test.js"
+    "test": "node test/discovery.test.js && node test/outlet-accessory.test.js && node test/homebridge2-categories.test.js"
   },
   "bin": {
     "tuya-lan": "./bin/cli.js",
